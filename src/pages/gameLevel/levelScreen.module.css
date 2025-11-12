@@ -1,0 +1,77 @@
+.selectScreen {
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.container {
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #a1a1a1;
+}
+
+.levelGrid {
+  margin-top: 50px;
+  display: grid;
+  gap: 16px;
+}
+
+.levelCard {
+  background: #0f0f0f;
+  border: 1px solid #2f2f2f;
+  border-radius: 16px;
+  padding: 28px 20px;
+  cursor: pointer;
+  transition: border 0.3s ease;
+  color: white;
+}
+
+.levelCard:hover {
+  border-color: #7a7a7a;
+}
+
+.levelName {
+  font-size: 14px;
+  color: #b8b8b8;
+}
+
+.levelSize {
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.levelInfo {
+  margin-top: 14px;
+  font-size: 11px;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.levelCard:hover .levelInfo {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .levelGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

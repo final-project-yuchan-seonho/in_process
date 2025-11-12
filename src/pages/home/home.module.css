@@ -1,0 +1,109 @@
+.homeScreen {
+    background: black;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.homeContainer {
+    max-width: 1420px;
+    width: 100%;
+    padding: 0 2rem;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4rem;
+}
+
+.left {
+    text-align: center;
+    max-width: 450px;
+}
+
+.title {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 1.2rem;
+}
+
+.playBtn {
+    border: 1px solid white;
+    color: white;
+    padding: 1rem 4rem;
+    margin-top: 1.8rem;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    transition: 0.25s;
+}
+
+.playBtn:hover {
+    background: white;
+    color: black;
+}
+
+.panel {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+}
+
+.tabs button {
+    background: transparent;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    padding: .3rem .4rem;
+    transition: 0.2s;
+    font-size: .85rem;
+}
+
+.active {
+    color: white;
+    border-bottom: 2px solid white;
+}
+
+.table {
+    font-size: .8rem;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.head,
+.rowItem {
+    display: grid;
+    grid-template-columns: 25px 1fr 55px 55px;
+    padding: .35rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rowItem:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .panel {
+        width: 100%;
+        max-width: 360px;
+    }
+}

@@ -1,0 +1,234 @@
+.boardWrapper {
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.topbar {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid #444;
+  padding: 6px 14px;
+  color: #aaa;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+.centerInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.score,
+.time {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.boardGrid {
+  display: grid;
+  gap: 12px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.easy {
+  grid-template-columns: repeat(4, 85px);
+}
+
+.medium {
+  grid-template-columns: repeat(6, 85px);
+}
+
+.hard {
+  grid-template-columns: repeat(9, 85px);
+}
+
+.card {
+  aspect-ratio: 3/4;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: all .5s ease;
+}
+
+.flipped .cardInner {
+  transform: rotateY(180deg);
+}
+
+.cardFront,
+.cardBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  object-fit: cover;
+  backface-visibility: hidden;
+}
+
+.cardBack {
+  background: #111;
+}
+
+.cardFront {
+  transform: rotateY(180deg);
+}
+
+@media (max-width: 600px) {
+
+  .topbar {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .boardGrid {
+    width: 100%;
+    gap: 8px;
+    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  }
+
+  .card {
+    aspect-ratio: 3/4;
+  }
+
+  .cardFront,
+  .cardBack {
+    border-width: 1.5px;
+    border-radius: 4px;
+  }
+
+  .name {
+    font-size: 16px;
+  }
+
+  .score,
+  .time {
+    font-size: 12px;
+  }
+}
+
+.winOverlay {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(14px);
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn .4s ease forwards;
+  z-index: 9999;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.winCard {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 2.8rem 3.4rem;
+  backdrop-filter: blur(20px);
+  text-align: center;
+  transform: scale(.8);
+  animation: pop .35s ease forwards;
+}
+
+@keyframes pop {
+  to {
+    transform: scale(1);
+  }
+}
+
+.winTitle {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.winName {
+  font-size: 1.3rem;
+  color: #d6d6d6;
+  margin-bottom: 1.4rem;
+}
+
+.winStats {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: white;
+}
+
+.winActions {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.winActions button,
+.winActions a {
+  padding: .7rem 1.6rem;
+  border-radius: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: .25s ease;
+  background: white;
+  color: black;
+}
+
+.winActions button:hover,
+.winActions a:hover {
+  background: black;
+  color: white;
+  transform: translateY(-2px);
+}

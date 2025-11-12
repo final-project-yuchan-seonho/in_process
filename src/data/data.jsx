@@ -1,0 +1,35 @@
+const Data = [
+  { path: "/actors/man/Adam-Driver.png", name: "Adam Driver", matched: false },
+  { path: "/actors/man/Alvaro-Morte.png", name: "Álvaro Morte", matched: false },
+  { path: "/actors/man/Benedict-Cumberbatch.png", name: "Benedict Cumberbatch", matched: false },
+  { path: "/actors/man/Brad-Pitt.png", name: "Brad Pitt", matched: false },
+  { path: "/actors/man/Henry-Cavill.png", name: "Henry Cavill", matched: false },
+  { path: "/actors/man/Johnny-Depp.png", name: "Johnny Depp", matched: false },
+  { path: "/actors/man/Leonardo-DiCaprio.png", name: "Leonardo DiCaprio", matched: false },
+  { path: "/actors/man/Shah-Rukh-Khan.png", name: "Shah Rukh Khan", matched: false },
+  { path: "/actors/man/Taron-Egerton.png", name: "Taron Egerton", matched: false },
+  { path: "/actors/man/Tom-Cruise.png", name: "Tom Cruise", matched: false },
+  { path: "/actors/man/Andrew-Garfield.png", name: "Andrew Garfield", matched: false },
+  { path: "/actors/man/Jake-Gyllenhaal.png", name: "Jake Gyllenhaal", matched: false },
+  { path: "/actors/man/Jean-Reno.png", name: "Jean Reno", matched: false },
+  { path: "/actors/man/Robert-Downey-Jr.png", name: "Robert Downey Jr", matched: false },
+  { path: "/actors/man/Tom-Hardy.png", name: "Tom Hardy", matched: false },
+
+  { path: "/actors/women/Alicia-Vikander.png", name: "Alicia Vikander", matched: false },
+  { path: "/actors/women/Emma-Stone.png", name: "Emma Stone", matched: false },
+  { path: "/actors/women/Kate-Winslet.png", name: "Kate Winslet", matched: false },
+  { path: "/actors/women/Keira-Knightly.png", name: "Keira Knightley", matched: false },
+  { path: "/actors/women/Milla-Jovovich.png", name: "Milla Jovovich", matched: false },
+  { path: "/actors/women/Angelina-Jolie.png", name: "Angelina Jolie", matched: false },
+  { path: "/actors/women/Deepika-Padukone.png", name: "Deepika Padukone", matched: false },
+  { path: "/actors/women/Emilia-Clarke.png", name: "Emilia Clarke", matched: false },
+  { path: "/actors/women/Emma-Watson.png", name: "Emma Watson", matched: false },
+  { path: "/actors/women/Jennifer-Lawrence.png", name: "Jennifer Lawrence", matched: false },
+  { path: "/actors/women/Kristen-Stewart.png", name: "Kristen Stewart", matched: false },
+  { path: "/actors/women/Lea-Seydoux.png", name: "Léa Seydoux", matched: false },
+  { path: "/actors/women/Margot-Robbie.png", name: "Margot Robbie", matched: false },
+  { path: "/actors/women/Paz-Vega.png", name: "Paz Vega", matched: false },
+  { path: "/actors/women/Svetlana-Khodchenkova.png", name: "Svetlana Khodchenkova", matched: false }
+];
+
+export { Data };

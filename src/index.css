@@ -1,0 +1,81 @@
+/*꧁꧂          ꧁꧂*/
+        /* ϙᴀғᴀʀ */
+/*꧁꧂          ꧁꧂*/
+
+@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Stack Sans Notch", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+ol,
+ul {
+  list-style-type: none;
+}
+
+::selection {
+  color: #000000;
+  background-color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6f6ffd, #3d3dfd);
+  border-radius: 10px;
+  border: 2px solid #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8a8aff, #5a5afd);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+/* driver js */
+.driver-popover {
+  background: rgba(15, 18, 22, 0.75) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(6, 182, 212, 0.45) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  color: #d8e4ea !important;
+  box-shadow: 0 0 22px rgba(6, 182, 212, 0.25) !important;
+  transition: all 0.3s ease;
+}
+
+.driver-popover:hover {
+  border-color: rgba(6, 182, 212, 0.75) !important;
+  box-shadow: 0 0 28px rgba(6, 182, 212, 0.35) !important;
+}
+
+.driver-popover-title {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #06b6d4 !important;
+  letter-spacing: 0.4px !important;
+  margin-bottom: 8px !important;
+  text-transform: uppercase !important;
+}
+
+.driver-popover-description {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  opacity: 0.88 !important;
+}
