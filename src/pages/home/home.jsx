@@ -9,7 +9,8 @@ function Home() {
     const [activeLevel, setActiveLevel] = useState("easy");
     useEffect(() => {
         axios.get(import.meta.env.VITE_MEMORY_API_URL)
-            .then(({ data }) => setList(data));
+            .then(({ data }) => setList(Array.isArray(data) ? data : []))
+            .catch(() => setList([]));
     }, []);
 
     const filtered = list
