@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import style from "./home.module.css";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 function Home() {
 
     const [list, setList] = useState([]);
     const [activeLevel, setActiveLevel] = useState("easy");
     useEffect(() => {
-        fetch("https://6913a664f34a2ff1170cbf48.mockapi.io/memoryApp")
-            .then(res => res.json())
-            .then(data => setList(data));
+        axios.get(import.meta.env.VITE_MEMORY_API_URL)
+            .then(({ data }) => setList(data));
     }, []);
 
     const filtered = list

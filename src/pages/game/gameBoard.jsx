@@ -125,7 +125,7 @@ function Gameboard() {
             setRunning(false);
             setWin(true);
 
-            axios.post("https://6913a664f34a2ff1170cbf48.mockapi.io/memoryApp", {
+            axios.post(import.meta.env.VITE_MEMORY_API_URL, {
                 name,
                 score,
                 time: formatTime(),
