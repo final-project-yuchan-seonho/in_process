@@ -28,7 +28,7 @@ function Gameboard() {
        NAME
     --------------------------------------------------- */
     useEffect(() => {
-        if (!name || name.trim() === "") navigate("/");
+        if (!name || name.trim() === "") navigate("/");/*useNavigate();잘 모름*/
     }, [name, navigate]);
 
     /* ---------------------------------------------------
