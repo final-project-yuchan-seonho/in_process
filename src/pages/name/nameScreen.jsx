@@ -9,7 +9,10 @@ function NameScreen() {
   const { dataName } = useGameStore();
 
   const handleStart = () => {
-    if (name.trim().length < 3 || name.trim().length > 10) return;
+    if (name.trim().length < 3 || name.trim().length > 10){
+      alert("pless put your name at 3 to 10 letters")
+      return;
+    }
     dataName(name)
     navigate("/level");
   };
