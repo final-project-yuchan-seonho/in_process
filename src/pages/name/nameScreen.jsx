@@ -10,10 +10,10 @@ function NameScreen() {
 
   const handleStart = () => {
     if (name.trim().length < 3 || name.trim().length > 10){
-      alert("pless put your name at 3 to 10 letters")
+      alert("3글자에서 10글자 사이의 닉네임을 사용해주세요!!")
       return;
     }
-    dataName(name)
+    dataName(name.trim())
     navigate("/level");
   };
 
