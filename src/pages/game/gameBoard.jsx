@@ -169,7 +169,8 @@ function Gameboard() {
                             <span>Time: <b>{formatTime()}</b></span>
                         </div>
                         <div className={style.winActions}>
-                            <Link to="/">PLAY AGAIN</Link>
+                            <Link to="/name">PLAY AGAIN 내 이름으로</Link>
+                            <Link to="/level">PLAY AGAIN 기존 이름으로</Link>
                         </div>
                     </div>
                 </div>

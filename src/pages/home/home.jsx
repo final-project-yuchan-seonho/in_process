@@ -2,15 +2,14 @@ import { useEffect, useState } from "react";
 import style from "./home.module.css";
 import { Link } from "react-router-dom";
 import axios from "axios";
-
 function Home() {
 
     const [list, setList] = useState([]);
     const [activeLevel, setActiveLevel] = useState("easy");
     useEffect(() => {
-        axios.get(import.meta.env.VITE_MEMORY_API_URL)
-            .then(({ data }) => setList(Array.isArray(data) ? data : []))
-            .catch(() => setList([]));
+        axios.get(import.meta.env.VITE_MEMORY_API_URL)/*axios사용함 get을로 읽어옴*/ 
+            .then(({ data }) => setList(Array.isArray(data) ? data : []))/*읽기에 성공하면 data가 어레이이면 어레이로 반환 차입이 어레이가 아니면 빈 리스트로 반한 */
+            .catch(() => setList([]));/*읽기에 실패라면 빈 리스트 반환*/
     }, []);
 
     const filtered = list
@@ -40,7 +39,7 @@ function Home() {
                             <button className={activeLevel === "medium" ? style.active : ""} onClick={() => setActiveLevel("medium")}>MEDIUM</button>
                             <button className={activeLevel === "hard" ? style.active : ""} onClick={() => setActiveLevel("hard")}>HARD</button>
                         </div>
-                        <div className={style.table}>
+                        <div className={style.table}>{/*여기에 api를 통해 넣어야함*/}
                             <div className={style.head}>
                                 <span>#</span><span>Name</span><span>Score</span><span>Time</span>
                             </div>
