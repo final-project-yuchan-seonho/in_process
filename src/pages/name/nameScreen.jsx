@@ -9,8 +9,11 @@ function NameScreen() {
   const { dataName } = useGameStore();
 
   const handleStart = () => {
-    if (name.trim().length < 3 || name.trim().length > 10) return;
-    dataName(name)
+    if (name.trim().length < 3 || name.trim().length > 10){
+      alert("닉네임은 3~10글자 사이를 사용해주세요!")
+      return;
+    }
+    dataName(name.trim())
     navigate("/level");
   };
 
