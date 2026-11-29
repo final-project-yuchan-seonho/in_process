@@ -24,6 +24,12 @@ function Gameboard() {
     const [searchParams] = useSearchParams();
     const level = searchParams.get("level");
 
+ 
+    const n = Number(searchParams.get("chapter")) || 1;
+    const { unlocked } = useGameStore();
+
+
+
     /* ---------------------------------------------------
        NAME
     --------------------------------------------------- */
@@ -169,7 +175,7 @@ function Gameboard() {
                             <span>Time: <b>{formatTime()}</b></span>
                         </div>
                         <div className={style.winActions}>
-                            <Link to="/sean?chepter=2">PLAY AGAIN</Link>
+                            <Link to="/sean?chepter=n">PLAY AGAIN</Link>
                         </div>
                     </div>
                 </div>
