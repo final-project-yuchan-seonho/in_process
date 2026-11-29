@@ -1,37 +1,72 @@
 import { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useGameStore } from "../zustand/store.jsx";
 import "./sean.css";
-import { useNavigate } from "react-router-dom";
-
-const SCRIPT = [
-  { chapter:1,speaker: "solo", name: "캐릭터 A", text: "여기가 한동대학교인가" },
-  { chapter:1,speaker: "right", name: "캐릭터 B", text: "안녕 너가 이번에 들어온 새내기니?" },
-  {chapter:1,speaker: "left",name: "캐릭터 A",text: "안녕하게요 이번에 들어온 새내기에요"},
-  { chapter:1,speaker: "right", name: "캐릭터 B", text: "반가워 나는 너의 새섬이야" },
-  {chapter:1,speaker: "left",name: "캐릭터 A",text: "새섬이 뭐에요?"},
-  { chapter:1,speaker: "right", name: "캐릭터 B", text: "새내기 섬김이라고 너에게 학교 생활을 아내해 줄 사람이야" },
-  { chapter:1,speaker: "right", name: "캐릭터 B", text: "일단 rc부터 소개해줄게" },
-  { chapter:2,speaker: "right", name: "캐릭터 B", text: "어때?" },
+const allSCRIPT = [
+  {
+    chapter: 1,
+    speaker: "solo",
+    name: "캐릭터 A",
+    text: "여기가 한동대학교인가",
+  },
+  {
+    chapter: 1,
+    speaker: "right",
+    name: "캐릭터 B",
+    text: "안녕 너가 이번에 들어온 새내기니?",
+  },
+  {
+    chapter: 1,
+    speaker: "left",
+    name: "캐릭터 A",
+    text: "안녕하게요 이번에 들어온 새내기에요",
+  },
+  {
+    chapter: 1,
+    speaker: "right",
+    name: "캐릭터 B",
+    text: "반가워 나는 너의 새섬이야",
+  },
+  { chapter: 1, speaker: "left", name: "캐릭터 A", text: "새섬이 뭐에요?" },
+  {
+    chapter: 1,
+    speaker: "right",
+    name: "캐릭터 B",
+    text: "새내기 섬김이라고 너에게 학교 생활을 아내해 줄 사람이야",
+  },
+  {
+    chapter: 1,
+    speaker: "right",
+    name: "캐릭터 B",
+    text: "일단 rc부터 소개해줄게",
+  },
+  { chapter: 2, speaker: "right", name: "캐릭터 B", text: "어때?" },
 ];
 
 export default function DialogueScene() {
   const [index, setIndex] = useState(0);
-  const current = SCRIPT[index];
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const k = Number(searchParams.get("chapter")) || 1;
+  const { unlocked } = useGameStore();
+    const  SCRIPT = allSCRIPT.filter((line) => line.chapter === k);
+     const current = SCRIPT[index];
 
   useEffect(() => {
-  const handleKeyDown = (e) => {
-    if (e.key !== "Enter") return;
+    const handleKeyDown = (e) => {
+      if (e.key !== "Enter") return;
 
-    if (index < SCRIPT.length - 1) {
-      setIndex(index + 1);
-    } else {
-      navigate("/level");   // 마지막 대사에서 엔터 → 이동
-    }
-  };
+      if (index < SCRIPT.length - 1) {
+        setIndex(index + 1);
+      } else {
+        navigate("/level"); // 마지막 대사에서 엔터 → 이동
+      }
+    };
 
-  window.addEventListener("keydown", handleKeyDown);
-  return () => window.removeEventListener("keydown", handleKeyDown);
-}, [index, navigate]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [index, navigate]);
 
   const getCharStyle = (position) => ({
     transition: "filter 0.3s ease, transform 0.3s ease",

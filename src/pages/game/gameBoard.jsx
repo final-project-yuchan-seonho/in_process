@@ -19,7 +19,7 @@ function Gameboard() {
     const [time, setTime] = useState(0);
     const [score, setScore] = useState(0);
 
-    const { name } = useGameStore();
+    const { name,unlock } = useGameStore();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const level = searchParams.get("level");
@@ -130,6 +130,7 @@ function Gameboard() {
         if (cards.length > 0 && cards.every(card => card.matched)) {
             setRunning(false);
             setWin(true);
+            unlock(n + 1);
 
             axios.post(import.meta.env.VITE_MEMORY_API_URL, {
                 name,
@@ -175,7 +176,7 @@ function Gameboard() {
                             <span>Time: <b>{formatTime()}</b></span>
                         </div>
                         <div className={style.winActions}>
-                            <Link to="/sean?chepter=n">PLAY AGAIN</Link>
+                            <Link to={`/sean?chapter=${n + 1}`}>NEXT STORY</Link>
                         </div>
                     </div>
                 </div>
