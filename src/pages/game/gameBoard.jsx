@@ -28,7 +28,7 @@ function Gameboard() {
        NAME
     --------------------------------------------------- */
     useEffect(() => {
-        if (!name || name.trim() === "") navigate("/");/*useNavigate();잘 모름*/
+        if (!name || name.trim() === "") navigate("/");
     }, [name, navigate]);
 
     /* ---------------------------------------------------
@@ -169,7 +169,7 @@ function Gameboard() {
                             <span>Time: <b>{formatTime()}</b></span>
                         </div>
                         <div className={style.winActions}>
-                            <Link to="/">PLAY AGAIN</Link>
+                            <Link to="/sean?chepter=2">PLAY AGAIN</Link>
                         </div>
                     </div>
                 </div>
