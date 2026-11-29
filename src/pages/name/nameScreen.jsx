@@ -14,7 +14,7 @@ function NameScreen() {
       return;
     }
     dataName(name.trim())
-    navigate("/level");
+    navigate("/sean");
   };
 
   return (

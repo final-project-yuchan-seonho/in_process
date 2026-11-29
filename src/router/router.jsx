@@ -5,6 +5,7 @@ import NotFound from "../pages/404/notFound";
 import Gameboard from "../pages/game/gameBoard";
 import LevelScreen from "../pages/gameLevel/levelScreen";
 import NameScreen from "../pages/name/nameScreen";
+import Sean from "../pages/story/sean";
 
 const router = createBrowserRouter([
     {
@@ -14,7 +15,8 @@ const router = createBrowserRouter([
             { index: true, element: <Home /> },
             { path: "name", element: <NameScreen /> },
             { path: "level", element: <LevelScreen /> },
-            { path: "game", element: <Gameboard /> }
+            { path: "game", element: <Gameboard /> },
+            { path: "sean", element: <Sean /> }
         ]
     },
     {
