@@ -18,21 +18,19 @@ export default function DialogueScene() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Enter") {
-        setIndex((prev) => (prev < SCRIPT.length - 1 ? prev + 1 : prev));
-      }
-    };
+  const handleKeyDown = (e) => {
+    if (e.key !== "Enter") return;
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  useEffect(() => {
-    if (index >= SCRIPT.length) {
-      navigate("/level");
+    if (index < SCRIPT.length - 1) {
+      setIndex(index + 1);
+    } else {
+      navigate("/level");   // 마지막 대사에서 엔터 → 이동
     }
-  }, [index]);
+  };
+
+  window.addEventListener("keydown", handleKeyDown);
+  return () => window.removeEventListener("keydown", handleKeyDown);
+}, [index, navigate]);
 
   const getCharStyle = (position) => ({
     transition: "filter 0.3s ease, transform 0.3s ease",
