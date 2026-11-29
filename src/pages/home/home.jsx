@@ -39,7 +39,7 @@ function Home() {
                             <button className={activeLevel === "medium" ? style.active : ""} onClick={() => setActiveLevel("medium")}>MEDIUM</button>
                             <button className={activeLevel === "hard" ? style.active : ""} onClick={() => setActiveLevel("hard")}>HARD</button>
                         </div>
-                        <div className={style.table}>{/*여기에 api를 통해 넣어야함*/}
+                        <div className={style.table}>
                             <div className={style.head}>
                                 <span>#</span><span>Name</span><span>Score</span><span>Time</span>
                             </div>

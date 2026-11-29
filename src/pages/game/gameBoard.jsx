@@ -74,7 +74,7 @@ function Gameboard() {
                 );
                 setScore(prev => prev + 100);
                 setTimeout(resetSelection, 800);
-            } else {
+            } else{
                 setTimeout(() => {
                     setScore(prev => prev - 10);
                     resetSelection();
@@ -171,6 +171,7 @@ function Gameboard() {
                         <div className={style.winActions}>
                             <Link to="/name">PLAY AGAIN 내 이름으로</Link>
                             <Link to="/level">PLAY AGAIN 기존 이름으로</Link>
+                            <Link to="/">home으로 가기</Link>
                         </div>
                     </div>
                 </div>
