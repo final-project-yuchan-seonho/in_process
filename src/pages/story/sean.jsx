@@ -54,9 +54,9 @@ export default function DialogueScene() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const k = Number(searchParams.get("chapter")) || 1;
+  const n = Number(searchParams.get("chapter")?? 1) ;{/*||를 바꾸어 주엇음 이유는 */}
   const { name, unlocked } = useGameStore();
-    const  SCRIPT = allSCRIPT.filter((line) => line.chapter === k);
+    const  SCRIPT = allSCRIPT.filter((line) => line.chapter === n);
      const current = SCRIPT[index];
 
   useEffect(() => {
@@ -66,11 +66,11 @@ export default function DialogueScene() {
       else if (index < SCRIPT.length - 1) {
         setIndex(index + 1);
       } else {
-        if(k === 0){
-          navigate("/home");  
+        if(n === 0){
+          navigate("/");  
         }
         else{
-          navigate(`/level?chapter=${k}`);
+          navigate(`/level?chapter=${n}`);
         }
          // 마지막 대사에서 엔터 → 이동
       }

@@ -23,7 +23,7 @@ function Gameboard() {
   const [searchParams] = useSearchParams();
   const level = searchParams.get("level");
 
-  const n = Number(searchParams.get("chapter")) || 1;
+  const n = Number(searchParams.get("chapter")?? 1);
   const { unlocked } = useGameStore();
 
   /* ---------------------------------------------------
@@ -141,7 +141,7 @@ function Gameboard() {
     <main className={style.boardWrapper}>
       <div className={style.topbar}>
         {name === "1111" ? (
-          <Link to={`/sean?chapter=${n + 1}`} onClick={() => unlock(n + 1)}>NEXT STORY</Link>
+          <Link to={n === 3 ? `/sean?chapter=0` : `/sean?chapter=${n + 1}`} onClick={() => unlock(n + 1)}>NEXT STORY</Link>
         ) : (
           <Link to="/">HOME</Link>
         )}

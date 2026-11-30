@@ -5,7 +5,7 @@ import style from "../gameLevel/levelScreen.module.css";
 function LevelScreen() {
     let navigate = useNavigate();
     const [searchParams] = useSearchParams();
-    const chapter = searchParams.get("chapter") || 1;
+    const chapter = searchParams.get("chapter") ?? 1;
     return (
         <main className={style.selectScreen}>
             <div className={style.container}>
@@ -14,7 +14,7 @@ function LevelScreen() {
                 <div className={style.levelGrid}>
                     <button
                         className={style.levelCard}
-                        onClick={() => navigate(`/game?level=easy&chapter=${chapter}`)}>
+                       onClick={() => navigate(`/game?level=easy&chapter=${chapter}`)}> 
                         <div className={style.levelName}>EASY</div>
                         <div className={style.levelSize}>4×4</div>
                         <div className={style.levelInfo}>Quick warm-up</div>
