@@ -115,5 +115,5 @@ The project includes `vercel.json` rewrite rules so direct navigation works corr
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License..
 
