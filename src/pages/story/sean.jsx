@@ -2,7 +2,12 @@ import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useGameStore } from "../zustand/store.jsx";
 import "./sean.css";
-const allSCRIPT = [
+const allSCRIPT = [{
+    chapter: 0,
+    speaker: "solo",
+    name: "캐릭터 A",
+    text: "test",
+  },
   {
     chapter: 1,
     speaker: "solo",
@@ -41,6 +46,7 @@ const allSCRIPT = [
     text: "일단 rc부터 소개해줄게",
   },
   { chapter: 2, speaker: "right", name: "캐릭터 B", text: "어때?" },
+  { chapter: 3, speaker: "right", name: "캐릭터 B", text: "test" },
 ];
 
 export default function DialogueScene() {
@@ -49,7 +55,7 @@ export default function DialogueScene() {
   const [searchParams] = useSearchParams();
 
   const k = Number(searchParams.get("chapter")) || 1;
-  const { unlocked } = useGameStore();
+  const { name, unlocked } = useGameStore();
     const  SCRIPT = allSCRIPT.filter((line) => line.chapter === k);
      const current = SCRIPT[index];
 
@@ -57,10 +63,16 @@ export default function DialogueScene() {
     const handleKeyDown = (e) => {
       if (e.key !== "Enter") return;
 
-      if (index < SCRIPT.length - 1) {
+      else if (index < SCRIPT.length - 1) {
         setIndex(index + 1);
       } else {
-        navigate("/level"); // 마지막 대사에서 엔터 → 이동
+        if(k === 0){
+          navigate("/home");  
+        }
+        else{
+          navigate(`/level?chapter=${k}`);
+        }
+         // 마지막 대사에서 엔터 → 이동
       }
     };
 
