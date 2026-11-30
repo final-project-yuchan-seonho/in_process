@@ -9,8 +9,11 @@ function NameScreen() {
   const { dataName } = useGameStore();
 
   const handleStart = () => {
-    if (name.trim().length < 3 || name.trim().length > 10) return;
-    dataName(name)
+    if (name.trim().length < 1 || name.trim().length > 10){
+      alert("Please enter between 1 and 10 characters."); /*이름 조건: 1글자 이상, 10글자 이하로 입력하라는 안내문구 띄워주기*/
+      return;
+    }
+    dataName(name);
     navigate("/level");
   };
 
@@ -23,6 +26,7 @@ function NameScreen() {
           placeholder="Your name"
           className={style.input}
           value={name}
+          required /*우선 입력을 꼭 하게 한다.*/
           onChange={(e) => setName(e.target.value)}
         />
         <button className={style.button} onClick={handleStart}>
