@@ -7,176 +7,247 @@ import { useGameStore } from "../zustand/store.jsx";
 import axios from "axios";
 
 function Gameboard() {
-
-    /* ---------------------------------------------------
+  /* ---------------------------------------------------
        USESTATE SYSTEM
     --------------------------------------------------- */
-    const [cards, setCards] = useState([]);
-    const [selectedOne, setSelectedOne] = useState(null);
-    const [selectedTwo, setSelectedTwo] = useState(null);
-    const [disabled, setDisabled] = useState(false);
-    const [running, setRunning] = useState(true);
-    const [time, setTime] = useState(0);
-    const [score, setScore] = useState(0);
+  const [cards, setCards] = useState([]);
+  const [selectedOne, setSelectedOne] = useState(null);
+  const [selectedTwo, setSelectedTwo] = useState(null);
+  const [disabled, setDisabled] = useState(false);
+  const [running, setRunning] = useState(true);
+  const [time, setTime] = useState(0);
+  const [score, setScore] = useState(0);
+  const [win, setWin] = useState(false);
 
-    const { name } = useGameStore();
-    const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
-    const level = searchParams.get("level");
+  const { name } = useGameStore();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const level = searchParams.get("level");
 
-    /* ---------------------------------------------------
+  /* ---------------------------------------------------
        NAME
     --------------------------------------------------- */
-    useEffect(() => {
-        if (!name || name.trim() === "") navigate("/");
-    }, [name, navigate]);
+  useEffect(() => {
+    if (!name || name.trim() === "") navigate("/");
+  }, [name, navigate]);
 
-    /* ---------------------------------------------------
+  /* ---------------------------------------------------
        DRİVER JS
     --------------------------------------------------- */
-    useEffect(() => {
-        ShowTutorial(style);
-    }, [cards]);
+  useEffect(() => {
+    ShowTutorial(style);
+  }, [cards]);
 
-    /* ---------------------------------------------------
+  /* ---------------------------------------------------
        CARD SYSTEM
     --------------------------------------------------- */
-    const prepareCards = () => {
-        const count = level === "easy" ? 8 : level === "medium" ? 12 : 18;
-        const shuffled = [...Data].sort(() => Math.random() - 0.5);
-        const selected = shuffled.slice(0, count);
-        const doubled = [...selected, ...selected].sort(() => Math.random() - 0.5);
+  const prepareCards = () => {
+    const count = level === "easy" ? 8 : level === "medium" ? 12 : 18;
+    const shuffled = [...Data].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, count);
+    const doubled = [...selected, ...selected].sort(() => Math.random() - 0.5);
 
-        setCards(doubled.map(card => ({ ...card, id: Math.random() })));
-        setScore(0);
-        setTimeout(() => resetSelection(), 500);
-    };
+    setCards(
+      doubled.map((card) => ({
+        ...card,
+        id: Math.random(),
+        matched: false,
+        isTrap: false,
+        revealed: false,
+      })),
+    );
+    setScore(0);
+    setTimeout(() => resetSelection(), 500);
+  };
 
-    useEffect(() => prepareCards(), [level]);
+  useEffect(() => prepareCards(), [level]);
 
-    const resetSelection = () => {
-        setSelectedOne(null);
-        setSelectedTwo(null);
-        setDisabled(false);
-    };
+  const resetSelection = () => {
+    setSelectedOne(null);
+    setSelectedTwo(null);
+    setDisabled(false);
+  };
 
-    /* ---------------------------------------------------
+  /* ---------------------------------------------------
        GAME SYSTEM
     --------------------------------------------------- */
-    useEffect(() => {
-        if (selectedOne && selectedTwo) {
-            setDisabled(true);
-            if (selectedOne.name === selectedTwo.name) {
-                setCards(prev =>
-                    prev.map(card =>
-                        card.name === selectedOne.name ? { ...card, matched: true } : card
-                    )
-                );
-                setScore(prev => prev + 100);
-                setTimeout(resetSelection, 800);
-            } else{
-                setTimeout(() => {
-                    setScore(prev => prev - 10);
-                    resetSelection();
-                }, 800);
-            }
-        }
-    }, [selectedOne, selectedTwo]);
+  useEffect(() => {
+    if (selectedOne && selectedTwo) {
+      setDisabled(true);
+      if (selectedOne.name === selectedTwo.name) {
+        setScore((prev) => prev + 100);
+        // 0.8초간 맞춘 그림을 보여준 뒤 빈칸(matched: true)으로 숨김
+        setTimeout(() => {
+          setCards((prev) =>
+            prev.map((card) =>
+              card.name === selectedOne.name
+                ? { ...card, matched: true }
+                : card,
+            ),
+          );
+          resetSelection();
+        }, 800);
+      } else {
+        setTimeout(() => {
+          setScore((prev) => prev - 10);
+          resetSelection();
+        }, 800);
+      }
+    }
+  }, [selectedOne, selectedTwo]);
+  
+  const handleClick = (card) => {
+    if (disabled || card.matched || card.revealed || card === selectedOne)
+      return;
 
-    const handleClick = (card) => {
-        if (!disabled && card !== selectedOne) {
-            selectedOne ? setSelectedTwo(card) : setSelectedOne(card);
-        }
-    };
+    if (card.isTrap) {
+      setDisabled(true);
+      setCards((prev) =>
+        prev.map((c) => (c.id === card.id ? { ...c, revealed: true } : c)),
+      );
+      setScore((prev) => prev - 10);
 
-    /* ---------------------------------------------------
-       TIMER SYSTEM
+      setTimeout(() => {
+        setCards((prev) =>
+          prev.map((c) =>
+            c.id === card.id
+              ? { ...c, isTrap: false, matched: true, revealed: false }
+              : c,
+          ),
+        );
+        setDisabled(false);
+      }, 700);
+      return;
+    }
+    selectedOne ? setSelectedTwo(card) : setSelectedOne(card);
+  };
+
+  /* ---------------------------------------------------
+       TIMER & TRAP SYSTEM
     --------------------------------------------------- */
-    useEffect(() => {
-        if (!running) return;
-        const tick = setInterval(() => setTime(prev => prev + 1), 1000);
-        return () => clearInterval(tick);
-    }, [running]);
+  useEffect(() => {
+    if (!running) return;
+    const tick = setInterval(() => setTime((prev) => prev + 1), 1000);
+    return () => clearInterval(tick);
+  }, [running]);
 
-    const formatTime = () => {
-        const m = Math.floor(time / 60);
-        const s = time % 60;
-        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    };
+  useEffect(() => {
+    if (running && time > 0 && time % 20 === 0) {
+      setCards((prev) => {
+        const empty = prev
+          .map((card, idx) => (card.matched ? idx : -1))
+          .filter((idx) => idx !== -1);
 
-    /* ---------------------------------------------------
+        if (empty.length === 0) return prev;
+
+        const randomIdx = empty[Math.floor(Math.random() * empty.length)];
+        const nextCards = [...prev];
+        nextCards[randomIdx] = {
+          id: Math.random(),
+          name: "trap",
+          path: "/actors/trap.png",
+          isTrap: true,
+          matched: false,
+          revealed: false,
+        };
+        return nextCards;
+      });
+    }
+  }, [time, running]);
+
+  const formatTime = () => {
+    const m = Math.floor(time / 60);
+    const s = time % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  };
+
+  /* ---------------------------------------------------
        RESTART
     --------------------------------------------------- */
-    const handleRestart = () => {
-        setTime(0);
-        setScore(0);
-        setRunning(false);
-        setTimeout(() => setRunning(true), 200);
-        prepareCards();
-    };
+  const handleRestart = () => {
+    setWin(false);
+    setTime(0);
+    setScore(0);
+    setRunning(false);
+    setTimeout(() => setRunning(true), 200);
+    prepareCards();
+  };
 
-    /* ---------------------------------------------------
+  /* ---------------------------------------------------
        WİN AND APİ
     --------------------------------------------------- */
-    const [win, setWin] = useState(false);
 
-    useEffect(() => {
-        if (cards.length > 0 && cards.every(card => card.matched)) {
-            setRunning(false);
-            setWin(true);
-
-            axios.post(import.meta.env.VITE_MEMORY_API_URL, {
-                name,
-                score,
-                time: formatTime(),
-                level
-            });
-        }
-    }, [cards]);
-
-    return (
-        <main className={style.boardWrapper}>
-            <div className={style.topbar}>
-                <button className={style.btn} onClick={handleRestart}>RESTART</button>
-                <div className={style.centerInfo}>
-                    <span>{name}</span>
-                    <span className={style.score}>SCORE: {score}</span>
-                    <span className={style.time}>TIME: {formatTime()}</span>
-                </div>
-                <Link to="/" className={style.btn}>HOME</Link>
-            </div>
-            <div className={`${style.boardGrid} ${style[level]}`}>
-                {cards.map(card => (
-                    <div
-                        key={card.id}
-                        className={`${style.card} ${(card === selectedOne || card === selectedTwo || card.matched) ? style.flipped : ""}`}
-                        onClick={() => handleClick(card)}>
-                        <div className={style.cardInner}>
-                            <img className={style.cardFront} src={card.path} alt={card.name} />
-                            <img className={style.cardBack} src="/actors/back.png" alt="" />
-                        </div>
-                    </div>
-                ))}
-            </div>
-
-            {win && (
-                <div className={style.winOverlay}>
-                    <div className={style.winCard}>
-                        <h1 className={style.winTitle}>CONGRATULATIONS!</h1>
-                        <p className={style.winName}>{name}</p>
-                        <div className={style.winStats}>
-                            <span>Score: <b>{score}</b></span>
-                            <span>Time: <b>{formatTime()}</b></span>
-                        </div>
-                        <div className={style.winActions}>
-                            <Link to="/name">PLAY AGAIN 내 이름으로</Link>
-                            <Link to="/level">PLAY AGAIN 기존 이름으로</Link>
-                            <Link to="/">home으로 가기</Link>
-                        </div>
-                    </div>
-                </div>
-            )}
-        </main>
+  useEffect(() => {
+    const hasUnmatchedNormal = cards.some(
+      (card) => !card.isTrap && !card.matched,
     );
+    if (!win && cards.length > 0 && !hasUnmatchedNormal) {
+      setRunning(false);
+      setWin(true);
+
+      axios.post(import.meta.env.VITE_MEMORY_API_URL, {
+        name,
+        score,
+        time: formatTime(),
+        level,
+      });
+    }
+  }, [cards, win]);
+
+  return (
+    <main className={style.boardWrapper}>
+      <div className={style.topbar}>
+        <button className={style.btn} onClick={handleRestart}>
+          RESTART
+        </button>
+        <div className={style.centerInfo}>
+          <span>{name}</span>
+          <span className={style.score}>SCORE: {score}</span>
+          <span className={style.time}>TIME: {formatTime()}</span>
+        </div>
+        <Link to="/" className={style.btn}>
+          HOME
+        </Link>
+      </div>
+      <div className={`${style.boardGrid} ${style[level]}`}>
+        {cards.map((card) => (
+          <div
+            key={card.id}
+            className={`${style.card} ${card === selectedOne || card === selectedTwo || card.matched || card.revealed ? style.flipped : ""} ${card.matched ? style.hidden : ""}`}
+            onClick={() => handleClick(card)}
+          >
+            <div className={style.cardInner}>
+              <img
+                className={style.cardFront}
+                src={card.path}
+                alt={card.name}
+              />
+              <img className={style.cardBack} src="/actors/back.png" alt="" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {win && (
+        <div className={style.winOverlay}>
+          <div className={style.winCard}>
+            <h1 className={style.winTitle}>CONGRATULATIONS!</h1>
+            <p className={style.winName}>{name}</p>
+            <div className={style.winStats}>
+              <span>
+                Score: <b>{score}</b>
+              </span>
+              <span>
+                Time: <b>{formatTime()}</b>
+              </span>
+            </div>
+            <div className={style.winActions}>
+              <Link to="/">PLAY AGAIN</Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
 }
 export default Gameboard;
