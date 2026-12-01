@@ -35,7 +35,7 @@ function Gameboard() {
   }, [name, navigate]);
 
   /* ---------------------------------------------------
-       DRİVER JS
+       DRİVER JS  1
     --------------------------------------------------- */
   useEffect(() => {
     ShowTutorial(style);

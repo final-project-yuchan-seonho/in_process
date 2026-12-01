@@ -10,7 +10,7 @@ function NameScreen() {
 
   const handleStart = () => {
     if (name.trim().length < 1 || name.trim().length > 10){
-      alert("Please enter between 1 and 10 characters."); /*이름 조건: 1글자 이상, 10글자 이하로 입력하라는 안내문구 띄워주기*/
+      alert("Please enter between 1 and 10 characters."); /*이름 조건: 1글자 이상, 10글자 이하로 입력하라는 안내문구 띄워주기!!*/
       return;
     } 
     dataName(name.trim())

@@ -16,7 +16,7 @@ const router = createBrowserRouter([
             { path: "name", element: <NameScreen /> },
             { path: "level", element: <LevelScreen /> },
             { path: "game", element: <Gameboard /> },
-            { path: "sean", element: <Sean /> }
+            { path: "sean", element: <Sean /> },{/*경로 추가*/}
         ]
     },
     {
