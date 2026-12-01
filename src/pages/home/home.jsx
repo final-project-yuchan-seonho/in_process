@@ -41,7 +41,7 @@ function Home() {
                         </div>
                         <div className={style.table}>
                             <div className={style.head}>
-                                <span>#</span><span>Name</span><span>Score</span><span>Time</span>
+                                <span>##</span><span>Name</span><span>Score</span><span>Time</span>
                             </div>
                             {filtered.map((e, i) => (
                                 <div className={style.rowItem} key={e.id}>
