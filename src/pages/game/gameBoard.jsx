@@ -11,20 +11,24 @@ function Gameboard() {
     /* ---------------------------------------------------
        USESTATE SYSTEM
     --------------------------------------------------- */
-    const [cards, setCards] = useState([]);
-    const [selectedOne, setSelectedOne] = useState(null);
-    const [selectedTwo, setSelectedTwo] = useState(null);
-    const [disabled, setDisabled] = useState(false);
-    const [running, setRunning] = useState(true);
-    const [time, setTime] = useState(0);
-    const [score, setScore] = useState(0);
+  const [cards, setCards] = useState([]);
+  const [selectedOne, setSelectedOne] = useState(null);
+  const [selectedTwo, setSelectedTwo] = useState(null);
+  const [disabled, setDisabled] = useState(false);
+  const [running, setRunning] = useState(true);
+  const [time, setTime] = useState(0);
+  const [score, setScore] = useState(0);
+  const [win, setWin] = useState(false);
 
-    const { name } = useGameStore();
-    const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
-    const level = searchParams.get("level");
+  const { name, unlock } = useGameStore();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const level = searchParams.get("level");
 
-    /* ---------------------------------------------------
+  const n = Number(searchParams.get("chapter")?? 1);
+  const { unlocked } = useGameStore();
+
+  /* ---------------------------------------------------
        NAME
     --------------------------------------------------- */
     useEffect(() => {
@@ -118,45 +122,76 @@ function Gameboard() {
     /* ---------------------------------------------------
        WİN AND APİ
     --------------------------------------------------- */
-    const [win, setWin] = useState(false);
 
-    useEffect(() => {
-        if (cards.length > 0 && cards.every(card => card.matched)) {
-            setRunning(false);
-            setWin(true);
+  useEffect(() => {
+    const hasUnmatchedNormal = cards.some(
+      (card) => !card.isTrap && !card.matched,
+    );
+    if (!win && cards.length > 0 && !hasUnmatchedNormal) {
+      setRunning(false);
+      setWin(true);
+      unlock(n + 1);
 
-            axios.post(import.meta.env.VITE_MEMORY_API_URL, {
-                name,
-                score,
-                time: formatTime(),
-                level
-            });
-        }
-    }, [cards]);
+      axios.post(import.meta.env.VITE_MEMORY_API_URL, {
+        name,
+        score,
+        time: formatTime(),
+        level,
+      });
+    }
+  }, [cards, win]);
 
-    return (
-        <main className={style.boardWrapper}>
-            <div className={style.topbar}>
-                <button className={style.btn} onClick={handleRestart}>RESTART</button>
-                <div className={style.centerInfo}>
-                    <span>{name}</span>
-                    <span className={style.score}>SCORE: {score}</span>
-                    <span className={style.time}>TIME: {formatTime()}</span>
-                </div>
-                <Link to="/" className={style.btn}>HOME</Link>
+  return (
+    <main className={style.boardWrapper}>
+      <div className={style.topbar}>
+        <button className={style.btn} onClick={handleRestart}>
+          RESTART
+        </button>
+        <div className={style.centerInfo}>
+          <span>{name}</span>
+          <span className={style.score}>SCORE: {score}</span>
+          <span className={style.time}>TIME: {formatTime()}</span>
+        </div>
+        <Link to="/" className={style.btn}>
+          HOME
+        </Link>
+      </div>
+      <div className={`${style.boardGrid} ${style[level]}`}>
+        {cards.map((card) => (
+          <div
+            key={card.id}
+            className={`${style.card} ${card === selectedOne || card === selectedTwo || card.matched || card.revealed ? style.flipped : ""} ${card.matched ? style.hidden : ""}`}
+            onClick={() => handleClick(card)}
+          >
+            <div className={style.cardInner}>
+              <img
+                className={style.cardFront}
+                src={card.path}
+                alt={card.name}
+              />
+              <img className={style.cardBack} src="/actors/back.png" alt="" />
             </div>
-            <div className={`${style.boardGrid} ${style[level]}`}>
-                {cards.map(card => (
-                    <div
-                        key={card.id}
-                        className={`${style.card} ${(card === selectedOne || card === selectedTwo || card.matched) ? style.flipped : ""}`}
-                        onClick={() => handleClick(card)}>
-                        <div className={style.cardInner}>
-                            <img className={style.cardFront} src={card.path} alt={card.name} />
-                            <img className={style.cardBack} src="/actors/back.png" alt="" />
-                        </div>
-                    </div>
-                ))}
+          </div>
+        ))}
+      </div>
+
+      {win && (
+        <div className={style.winOverlay}>
+          <div className={style.winCard}>
+            <h1 className={style.winTitle}>CONGRATULATIONS!</h1>
+            <p className={style.winName}>{name}</p>
+            <div className={style.winStats}>
+              <span>
+                Score: <b>{score}</b>
+              </span>
+              <span>
+                Time: <b>{formatTime()}</b>
+              </span>
+            </div>
+            <div className={style.winActions}>
+              <Link to={n === 3 ? `/sean?chapter=0` : `/sean?chapter=${n + 1}`}>
+                NEXT STORY
+              </Link> 
             </div>
 
             {win && (
