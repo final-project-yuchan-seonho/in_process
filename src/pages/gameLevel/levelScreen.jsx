@@ -4,7 +4,7 @@ import style from "../gameLevel/levelScreen.module.css";
 function LevelScreen() {
     let navigate = useNavigate();
     const [searchParams] = useSearchParams();
-    const chapter = searchParams.get("chapter") ?? 1;
+    const chapter = searchParams.get("chapter") ?? 1;{/*??과 ||의 차이는*/}
     return (
         <main className={style.selectScreen}>
             <div className={style.container}>
