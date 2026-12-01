@@ -19,10 +19,13 @@ function Gameboard() {
   const [score, setScore] = useState(0);
   const [win, setWin] = useState(false);
 
-  const { name } = useGameStore();
+  const { name , unlock} = useGameStore();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const level = searchParams.get("level");
+
+  const n = Number(searchParams.get("chapter")?? 1);
+  const { unlocked } = useGameStore();
 
   /* ---------------------------------------------------
        NAME
@@ -184,6 +187,7 @@ function Gameboard() {
     if (!win && cards.length > 0 && !hasUnmatchedNormal) {
       setRunning(false);
       setWin(true);
+      unlock(n + 1);
 
       axios.post(import.meta.env.VITE_MEMORY_API_URL, {
         name,
@@ -242,7 +246,9 @@ function Gameboard() {
               </span>
             </div>
             <div className={style.winActions}>
-              <Link to="/">PLAY AGAIN</Link>
+             <Link to={n === 3 ? `/sean?chapter=0` : `/sean?chapter=${n + 1}`}>
+                NEXT STORY
+              </Link>
             </div>
           </div>
         </div>
