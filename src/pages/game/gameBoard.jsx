@@ -46,7 +46,8 @@ function Gameboard() {
     --------------------------------------------------- */
   const prepareCards = () => {
     const count = level === "easy" ? 8 : level === "medium" ? 12 : 18;
-    const shuffled = [...Data].sort(() => Math.random() - 0.5);
+    const selected_date = Data.filter((d) => d.id === n);{/*스토리에 맞는 데이터만 추출*/}
+    const shuffled = [...selected_date].sort(() => Math.random() - 0.5);
     const selected = shuffled.slice(0, count);
     const doubled = [...selected, ...selected].sort(() => Math.random() - 0.5);
 
