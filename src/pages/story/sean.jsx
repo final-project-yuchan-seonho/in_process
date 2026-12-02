@@ -13,8 +13,8 @@ export default function DialogueScene() {
   }
   const { name, unlocked } = useGameStore();
   const allSCRIPT = [
-    {
-      chapter: 0,
+    {/*엔딩*/},
+    { chapter: 0,
       speaker: "solo",
       name:`${name}`,
       text: "test",
@@ -35,7 +35,7 @@ export default function DialogueScene() {
       chapter: 1,
       speaker: "left",
       name:`${name}`,
-      text: "안녕하게요 이번에 들어온 새내기에요",
+      text: `안녕하세요 이번에 들어온 새내기${name}에요`,
     },
     {
       chapter: 1,
@@ -56,8 +56,26 @@ export default function DialogueScene() {
       name: "카리나",
       text: "일단 rc부터 소개해줄게",
     },
-    { chapter: 2, speaker: "카리나", name: "캐릭터 B", text: "어때?" },
-    { chapter: 3, speaker: "카리나", name: "캐릭터 B", text: "test" },
+
+    {/*챕터 2*/},
+
+    { chapter: 2, speaker: "right", name: "카리나", text: "어때" },
+    { chapter: 2, speaker: "right", name: "카리나", text: "이제 rc에 대해 조금은 알겠지?" },
+
+    { chapter: 2, speaker: "left", name:`${name}`, text: "네!!" },
+
+    { chapter: 2, speaker: "right", name: "카리나", text: "자 그러면 이제 우리학교에 학부에 대해 알려줄게" },
+    
+    {/*챕터 3*/},
+    { chapter: 3, speaker: "left", name:`${name}`, text: "우와 한동대학교에 이렇게 다양한 학과를 고를 수 있다니!!" },
+    { chapter: 3, speaker: "right", name: "카리나", text: "어때 방금 본 학과 중에 관심있는 학과있어?" },
+
+    { chapter: 3, speaker: "left", name:`${name}`, text: "저는 Ai컴퓨터전자공학부요" },
+    { chapter: 3, speaker: "left", name:`${name}`, text: "요즘같은 Ai시대에 AI에 대한 공부는 필수죠" },
+    { chapter: 3, speaker: "right", name: "카리나", text: "그래 그럼 이제 마지막으로 동아리에 대해 알아볼까?" },
+    { chapter: 3, speaker: "left", name:`${name}`, text: "네!!" },
+
+    
   ];
   const SCRIPT = allSCRIPT.filter((line) => line.chapter === n);
   const current = SCRIPT[index];
