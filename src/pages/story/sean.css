@@ -3,9 +3,8 @@
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  /* 저녁 하늘 + 바닥 */
+  /*배경*/
   background:
-    linear-gradient(to bottom, transparent 68%, #2d3b34 68%, #1f2a25 100%),
     linear-gradient(to bottom, #f6c28b 0%, #f2a07a 35%, #8f6f9c 100%);
   font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
 }

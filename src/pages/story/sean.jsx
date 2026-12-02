@@ -94,16 +94,16 @@ export default function DialogueScene() {
         {current.speaker === "solo" ? (
           // 혼자 말할 때는 이 이미지만 단독으로 표시
           <img
-            src="/charSolo.svg"
+            src="/actors/man/차은우.png"
             alt="혼자 말하는 캐릭터"
             style={getCharStyle("solo")}
           />
         ) : (
           // 평소 대화할 때는 기존처럼 둘 다 표시
           <>
-            <img src="/charA.svg" alt="캐릭터 A" style={getCharStyle("left")} />
+            <img src="/actors/man/차은우.png" alt="캐릭터 A" style={getCharStyle("left")} />
             <img
-              src="/charB.svg"
+              src="/actors/women/카리나.png"
               alt="캐릭터 B"
               style={getCharStyle("right")}
             />
