@@ -35,7 +35,7 @@ export default function DialogueScene() {
       chapter: 1,
       speaker: "left",
       name:`${name}`,
-      text: "안녕하게요 이번에 들어온 새내기에요",
+      text: `안녕하세요 이번에 들어온 새내기${name}에요`,
     },
     {
       chapter: 1,
