@@ -12,7 +12,7 @@ const Data = [
   { path: "/data/divsion/ai융합학부.png", name: "ai융합학부", matched: false, id: 2 },
   { path: "/data/divsion/ai컴퓨터전자공학부.png", name: "ai컴퓨터전자공학부", matched: false, id: 2 },
   { path: "/data/divsion/경영경제.png", name: "경영경제", matched: false, id: 2 },
-  { path: "/data/divsion/공가환경 시스템공학부.png", name: "공가환경 시스템공학부", matched: false, id: 2 },
+  { path: "/data/divsion/공가환경 시스템공학부.png", name: "공간환경 시스템공학부", matched: false, id: 2 },
   { path: "/data/divsion/국제어문.png", name: "국제어문", matched: false, id: 2 },
   { path: "/data/divsion/글로벌리더십학부.png", name: "글로벌리더십학부", matched: false, id: 2 },
   { path: "/data/divsion/기계제어공학부.png", name: "기계제어공학부", matched: false, id: 2 },
