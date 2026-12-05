@@ -41,9 +41,11 @@
   width: 260px;
   text-align: center;
 }
-.errorMsg{
-  font-size: 10px;
+.errorMsg {
   color: #f92424;
+  font-size: 13px;
+  text-align: left;
+  margin: 0 0 16px 2px;
 }
 
 .button {
