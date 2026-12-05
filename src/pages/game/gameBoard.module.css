@@ -237,3 +237,26 @@
     pointer-events: none;
     transition: opacity 0.4s ease;
 }
+.infoPanel {
+  position: fixed;
+  top: 170px;                   /* 카드판 시작 높이 */
+  left: calc(50% + 320px);      /* 화면 중앙 + 카드판 절반 + 여백 */
+  width: 280px;
+  display: flex;
+  flex-direction: column;       /* 세로 배치 */
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 12px;
+  z-index: 50;
+}
+
+.infoImg {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
