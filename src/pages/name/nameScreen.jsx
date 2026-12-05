@@ -32,7 +32,7 @@ function NameScreen() {
   return (
     <main className={style.wrapper}>
       <div className={style.box}>
-        <h1 className={style.title}>ENTER YOUR NAME</h1>
+        <h1 className={style.title}>이름을 입력해주세요</h1>
         <input
           type="text"
           placeholder="Your name"

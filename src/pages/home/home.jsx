@@ -83,8 +83,8 @@ function Home() {
         <div className={style.row}>
           <div className={style.left}>
             <h1 className={style.title}>한동대 마스터하기</h1>
-            <p>당신은 한동대에 대해서 얼마나 알고 계신가요?</p>
-            <p>당신의 능력을 시험해보세요</p>
+            <p>카드 맞추기 게임으로 학교 정보를 익혀보세요!!</p>
+            <p>학교에 대해서 얼마나 잘 알고 있는지 시험해보세요!!</p>
             <Link to="/name" className={style.playBtn}>
               PLAY
             </Link>
