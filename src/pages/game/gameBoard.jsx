@@ -4,7 +4,7 @@ import { Data } from "../../data/data.jsx";
 import { useEffect, useState } from "react";
 import { ShowTutorial } from "../../driver/driver.jsx";
 import { useGameStore } from "../zustand/store.jsx";
-import axios from "axios";
+import { saveRanking } from "../../ranking/rankingStorage";
 
 function Gameboard() {
   /* ---------------------------------------------------
@@ -24,7 +24,7 @@ function Gameboard() {
   const [searchParams] = useSearchParams();
   const level = searchParams.get("level");
 
-  const n = Number(searchParams.get("chapter")?? 1);
+  const n = Number(searchParams.get("chapter") ?? 1);
   const { unlocked } = useGameStore();
   const [infoCard, setInfoCard] = useState(null);{/*카드 정보*/}
 
@@ -47,7 +47,10 @@ function Gameboard() {
     --------------------------------------------------- */
   const prepareCards = () => {
     const count = level === "easy" ? 8 : level === "medium" ? 12 : 18;
-    const selected_date = Data.filter((d) => d.id === n);{/*스토리에 맞는 데이터만 추출*/}
+    const selected_date = Data.filter((d) => d.id === n);
+    {
+      /*스토리에 맞는 데이터만 추출*/
+    }
     const shuffled = [...selected_date].sort(() => Math.random() - 0.5);
     const selected = shuffled.slice(0, count);
     const doubled = [...selected, ...selected].sort(() => Math.random() - 0.5);
@@ -100,7 +103,7 @@ function Gameboard() {
       }
     }
   }, [selectedOne, selectedTwo]);
-  
+
   const handleClick = (card) => {
     if (disabled || card.matched || card.revealed || card === selectedOne)
       return;
@@ -187,12 +190,13 @@ function Gameboard() {
     const hasUnmatchedNormal = cards.some(
       (card) => !card.isTrap && !card.matched,
     );
+
     if (!win && cards.length > 0 && !hasUnmatchedNormal) {
       setRunning(false);
       setWin(true);
       unlock(n + 1);
 
-      axios.post(import.meta.env.VITE_MEMORY_API_URL, {
+      saveRanking({
         name,
         score,
         time: formatTime(),
@@ -264,7 +268,7 @@ function Gameboard() {
             <div className={style.winActions}>
               <Link to={n === 3 ? `/sean?chapter=0` : `/sean?chapter=${n + 1}`}>
                 NEXT STORY
-              </Link> 
+              </Link>
             </div>
           </div>
         </div>
