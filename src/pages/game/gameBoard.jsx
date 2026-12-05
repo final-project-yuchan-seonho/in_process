@@ -26,6 +26,7 @@ function Gameboard() {
 
   const n = Number(searchParams.get("chapter")?? 1);
   const { unlocked } = useGameStore();
+  const [infoCard, setInfoCard] = useState(null);{/*카드 정보*/}
 
   /* ---------------------------------------------------
        NAME
@@ -123,6 +124,7 @@ function Gameboard() {
       }, 700);
       return;
     }
+    setInfoCard(card); /*카드 정보를 띄우기*/ 
     selectedOne ? setSelectedTwo(card) : setSelectedOne(card);
   };
 
@@ -214,6 +216,7 @@ function Gameboard() {
           HOME
         </Link>
       </div>
+
       <div className={`${style.boardGrid} ${style[level]}`}>
         {cards.map((card) => (
           <div
@@ -232,6 +235,18 @@ function Gameboard() {
           </div>
         ))}
       </div>
+      {infoCard && !win && (
+        <div className={style.infoPanel}>
+          <img src={infoCard.path} alt={infoCard.name} className={style.infoImg} />
+          <div className={style.infoText}>
+            <h3>{infoCard.name}</h3>
+            {infoCard.description && <p>{infoCard.description}</p>}
+          </div>
+          <button className={style.btn} onClick={() => setInfoCard(null)}>
+            닫기
+          </button>
+        </div>
+      )}
 
       {win && (
         <div className={style.winOverlay}>
