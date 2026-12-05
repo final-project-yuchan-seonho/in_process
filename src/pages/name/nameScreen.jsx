@@ -5,16 +5,28 @@ import { useGameStore } from "../zustand/store.jsx"
 
 function NameScreen() {
   const [name, setName] = useState("");
+  const [error, setError] = useState(""); // 에러 문구 상태 (""이면 정상)
   const navigate = useNavigate();
   const { dataName } = useGameStore();
 
   const handleStart = () => {
-    if (name.trim().length < 1 || name.trim().length > 10){
-      alert("Please enter between 1 and 10 characters."); /*이름 조건: 1글자 이상, 10글자 이하로 입력하라는 안내문구 띄워주기!!*/
+    const trimmed = name.trim();
+
+    if(trimmed.length < 1){
+      setError("한 글자 이상 입력해주세요");
       return;
-    } 
-    dataName(name.trim())
+    }
+    if(trimmed.length >10){
+      setError("10글자 이하로 입력해주세요");
+      return;
+    }
+    setError("");
+    dataName(trimmed);
     navigate("/sean");  
+  };
+  const handleChange = (e) => {
+    setName(e.target.value);
+    if (error) setError(""); // 다시 입력하기 시작하면 빨간 테두리·안내 문구 즉시 해제
   };
 
   return (
@@ -24,11 +36,11 @@ function NameScreen() {
         <input
           type="text"
           placeholder="Your name"
-          className={style.input}
+          className={error ? style.inputError : style.input}
           value={name}
-          required /*우선 입력을 꼭 하게 한다.*/
-          onChange={(e) => setName(e.target.value)}
+          onChange={handleChange}
         />
+        {error && <p className={style.errorMsg}>{error}</p>}
         <button className={style.button} onClick={handleStart}>
           CONTINUE
         </button>
