@@ -70,7 +70,7 @@ export default function DialogueScene() {
     {/*챕터 2*/},
 
     { chapter: 2, speaker: "right", name: "카리나", text: "어때" },
-    { chapter: 2, speaker: "right", name: "카리나", text: "이제 rc에 대해 조금은 알겠지?" },
+    { chapter: 2, speaker: "right", name: "카리나", text: "이제 rc와 기숙사에 대해 조금은 알겠지?" },
 
     { chapter: 2, speaker: "left", name:`${name}`, text: "네!!" },
 
