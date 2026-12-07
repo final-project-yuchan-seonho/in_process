@@ -16,7 +16,7 @@ export default function DialogueScene() {
     {/*엔딩*/},
     { chapter: 0, speaker: "left", name:`${name}`, text: "이렇게 많은 동아리가 있다니!!" },
 
-    { chapter: 0, speaker: "right", name: "카리나", text: "어떤 동아리가 가장 맘에 들어?" },
+    { chapter: 0, speaker: "right", name: "카리나", text: "어떤 동아리가 가장 마음에 들어?" },
 
     { chapter: 0, speaker: "left", name:`${name}`, text: "다 너무 매력적이라 못 고르겠어요" },
     { chapter: 0, speaker: "right", name: "카리나", text: "그래 아직 새내기인데 마음껏 고민하고 하고 싶은게 생기면 그때 결정해!!" },
@@ -58,7 +58,7 @@ export default function DialogueScene() {
       chapter: 1,
       speaker: "right",
       name: "카리나",
-      text: "새내기 섬김이라고 너에게 학교 생활을 아내해 줄 사람이야",
+      text: "새내기 섬김이라고 너에게 학교 생활을 안내해 줄 사람이야",
     },
     {
       chapter: 1,
@@ -74,7 +74,7 @@ export default function DialogueScene() {
 
     { chapter: 2, speaker: "left", name:`${name}`, text: "네!!" },
 
-    { chapter: 2, speaker: "right", name: "카리나", text: "자 그러면 이제 우리학교에 학부에 대해 알려줄게" },
+    { chapter: 2, speaker: "right", name: "카리나", text: "자 그러면 이제 우리 학교의 학부에 대해 알려줄게" },
     
     {/*챕터 3*/},
     { chapter: 3, speaker: "left", name:`${name}`, text: "우와 한동대학교에 이렇게 다양한 학과를 고를 수 있다니!!" },
