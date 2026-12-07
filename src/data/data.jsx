@@ -1,5 +1,5 @@
 const Data = [
-  { path: "/data/RC/갈대상자관.jpg", name: "갈대상자관", matched: false, id: 1 ,description:``},
+  { path: "/data/RC/갈대상자관.jpg", name: "갈대상자관", matched: false, id: 1 ,description:`갈대상자"는 한동대 초대 총장 부인 김영애 씨가 쓴 책 제목입니다. 책은 한동대를 세우기까지의 어려움과 은혜의 과정을 소개하고, 제목은 성경 속 모세 이야기에서 따왔다고 합니다.한동에서 이 말은 후원 운동 이름으로도 쓰입니다. 소식지에 "제2의 갈대상자 운동, 7000 갈대상자 캠페인"이 실렸고, 메인 페이지 배너에도 출애굽기 2:3 구절이 들어가 있습니다.`},
 
   { path: "/data/RC/손양원.jpg", name: "손양원", matched: false, id: 1 ,description:`Since 2014
 
