@@ -14,11 +14,21 @@ export default function DialogueScene() {
   const { name, unlocked } = useGameStore();
   const allSCRIPT = [
     {/*엔딩*/},
-    { chapter: 0,
-      speaker: "solo",
-      name:`${name}`,
-      text: "test",
-    },
+    { chapter: 0, speaker: "left", name:`${name}`, text: "이렇게 많은 동아리가 있다니!!" },
+
+    { chapter: 0, speaker: "right", name: "카리나", text: "어떤 동아리가 가장 맘에 들어?" },
+
+    { chapter: 0, speaker: "left", name:`${name}`, text: "다 너무 매력적이라 못 고르겠어요" },
+    { chapter: 0, speaker: "right", name: "카리나", text: "그래 아직 새내기인데 마음껏 고민하고 하고 싶은게 생기면 그때 결정해!!" },
+
+    { chapter: 0, speaker: "left", name:`${name}`, text: "네!!" },
+    { chapter: 0, speaker: "left", name:`${name}`, text: "오늘 정말 감사합니다.덕분에 몰랐던 내용들을 알 수 있었어요" },
+    { chapter: 0, speaker: "right", name: "카리나", text: "그래 그럼 앞으로 즐거운 한동 생활을 기도할게!!" },
+  
+    {chapter:0 ,speaker: "solo",name: `${name}`,text: "THE END",},
+
+
+    {/*챕터1*/},
     {
       chapter: 1,
       speaker: "solo",
@@ -29,7 +39,7 @@ export default function DialogueScene() {
       chapter: 1,
       speaker: "right",
       name: "카리나",
-      text: "안녕 너가 이번에 들어온 새내기니?",
+      text: "안녕 네가 이번에 들어온 새내기니?",
     },
     {
       chapter: 1,
@@ -54,13 +64,13 @@ export default function DialogueScene() {
       chapter: 1,
       speaker: "right",
       name: "카리나",
-      text: "일단 rc부터 소개해줄게",
+      text: "일단 rc와 기숙사에 대해 알려줄게",
     },
 
     {/*챕터 2*/},
 
     { chapter: 2, speaker: "right", name: "카리나", text: "어때" },
-    { chapter: 2, speaker: "right", name: "카리나", text: "이제 rc에 대해 조금은 알겠지?" },
+    { chapter: 2, speaker: "right", name: "카리나", text: "이제 rc와 기숙사에 대해 조금은 알겠지?" },
 
     { chapter: 2, speaker: "left", name:`${name}`, text: "네!!" },
 
