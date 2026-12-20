@@ -1,5 +1,7 @@
-import { useNavigate , useSearchParams} from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import style from "../gameLevel/levelScreen.module.css";
+import { useState } from "react";
+import { useGameStore } from "../zustand/store";
 
 function LevelScreen() {
     let navigate = useNavigate();
