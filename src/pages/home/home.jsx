@@ -9,7 +9,7 @@ import snowyBg from "../../bgphoto/hgu_snowy.png";
 
 // 현재 한국 시간 기준 날씨 코드 1개만 받아오도록 수정
 const WEATHER_API_URL =
-  "https://api.open-meteo.com/v1/forecast?latitude=36.0292&longitude=129.3648&current=weather_code&timezone=Asia%2FSeoul";
+  "https://api.open-meteo.com/v1/forecast?latitude=36.0292&longitude=129.3648&hourly=temperature_2m";
 
 // WMO 날씨 코드 -> 4가지 상태 변환
 function mapWeatherCode(code) {
@@ -38,6 +38,7 @@ function Home() {
   const [activeLevel, setActiveLevel] = useState("easy");
   const [rankings] = useState(() => getRankings());
   const [weather, setWeather] = useState("sunny"); // 기본값은 맑은 날
+  const [isLoading, setIsLoading] = useState(true); // 로딩 상태 추가
 
   // 마운트 시 날씨 API 호출
   useEffect(() => {
@@ -54,8 +55,20 @@ function Home() {
       })
       .catch((err) => {
         console.error("날씨 불러오기 실패:", err);
+      })
+      .finally(() => {
+        setIsLoading(false); 
       });
   }, []);
+  if (isLoading) {
+    return (
+      <div className={style.homeScreen}>
+        <p style={{ fontSize: "1.2rem", letterSpacing: "0.1em" }}>
+          캠퍼스 날씨를 불러오는 중...
+        </p>
+      </div>
+    );
+  }
 
   const filtered = rankings
     .filter((item) => item.level === activeLevel)
