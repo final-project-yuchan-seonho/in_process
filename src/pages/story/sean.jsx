@@ -5,27 +5,22 @@ import "./sean.css";
 export default function DialogueScene() {
   const [index, setIndex] = useState(0);
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-
-  const n = Number(searchParams.get("chapter") ?? 1);
-  {
-    /*||를 바꾸어 주엇음 이유는 */
-  }
-  const { name, unlocked } = useGameStore();
+  const { name, unlocked, resetProgress } = useGameStore();
+  const n = unlocked
   const allSCRIPT = [
     {/*엔딩*/},
-    { chapter: 0, speaker: "left", name:`${name}`, text: "이렇게 많은 동아리가 있다니!!" },
+    { chapter: 4, speaker: "left", name:`${name}`, text: "이렇게 많은 동아리가 있다니!!" },
 
-    { chapter: 0, speaker: "right", name: "카리나", text: "어떤 동아리가 가장 마음에 들어?" },
+    { chapter: 4, speaker: "right", name: "카리나", text: "어떤 동아리가 가장 마음에 들어?" },
 
-    { chapter: 0, speaker: "left", name:`${name}`, text: "다 너무 매력적이라 못 고르겠어요" },
-    { chapter: 0, speaker: "right", name: "카리나", text: "그래 아직 새내기인데 마음껏 고민하고 하고 싶은게 생기면 그때 결정해!!" },
+    { chapter: 4, speaker: "left", name:`${name}`, text: "다 너무 매력적이라 못 고르겠어요" },
+    { chapter: 4, speaker: "right", name: "카리나", text: "그래 아직 새내기인데 마음껏 고민하고 하고 싶은게 생기면 그때 결정해!!" },
 
-    { chapter: 0, speaker: "left", name:`${name}`, text: "네!!" },
-    { chapter: 0, speaker: "left", name:`${name}`, text: "오늘 정말 감사합니다.덕분에 몰랐던 내용들을 알 수 있었어요" },
-    { chapter: 0, speaker: "right", name: "카리나", text: "그래 그럼 앞으로 즐거운 한동 생활을 기도할게!!" },
+    { chapter: 4, speaker: "left", name:`${name}`, text: "네!!" },
+    { chapter: 4, speaker: "left", name:`${name}`, text: "오늘 정말 감사합니다.덕분에 몰랐던 내용들을 알 수 있었어요" },
+    { chapter: 4, speaker: "right", name: "카리나", text: "그래 그럼 앞으로 즐거운 한동 생활을 기도할게!!" },
   
-    {chapter:0 ,speaker: "solo",name: `${name}`,text: "THE END",},
+    {chapter:4 ,speaker: "solo",name: `${name}`,text: "THE END",},
 
 
     {/*챕터1*/},
@@ -97,10 +92,11 @@ export default function DialogueScene() {
       else if (index < SCRIPT.length - 1) {
         setIndex(index + 1);
       } else {
-        if (n === 0) {
+        if (n === 4) {
+          resetProgress();
           navigate("/");
         } else {
-          navigate(`/level?chapter=${n}`);
+          navigate(`/level`);
         }
         // 마지막 대사에서 엔터 → 이동
       }
@@ -108,7 +104,7 @@ export default function DialogueScene() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [index, navigate]);
+  }, [index, navigate, n, SCRIPT.length, resetProgress]);
 
   const getCharStyle = (position) => ({
     transition: "filter 0.3s ease, transform 0.3s ease",
@@ -124,7 +120,7 @@ export default function DialogueScene() {
         {current.speaker === "solo" ? (
           // 혼자 말할 때는 이 이미지만 단독으로 표시
           <img
-            src="/actors/man/차은우.png"
+            src="/actors/man/박보검.png"
             alt={`name`}
             style={getCharStyle("solo")}
           />
@@ -132,7 +128,7 @@ export default function DialogueScene() {
           // 평소 대화할 때는 기존처럼 둘 다 표시
           <>
             <img
-              src="/actors/man/차은우.png"
+              src="/actors/man/박보검.png"
               alt={`name`}
               style={getCharStyle("left")}
             />

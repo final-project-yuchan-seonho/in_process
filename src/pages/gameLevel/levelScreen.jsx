@@ -1,11 +1,13 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import style from "../gameLevel/levelScreen.module.css";
 import { useState } from "react";
+import { useGameStore } from "../zustand/store";
 
 function LevelScreen() {
   let navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const n = searchParams.get("chapter") ?? 1;
+  const {unlocked} = useGameStore();
+
+  const n = unlocked
   {
     /*??과 ||의 차이는*/
   }
