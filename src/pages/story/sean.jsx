@@ -8,7 +8,7 @@ export default function DialogueScene() {
   const { name, unlocked, resetProgress } = useGameStore();
   const n = unlocked
   const allSCRIPT = [
-    {/*엔딩!!!*/},
+    {/*엔딩*/},
     { chapter: 4, speaker: "left", name:`${name}`, text: "이렇게 많은 동아리가 있다니!!" },
 
     { chapter: 4, speaker: "right", name: "카리나", text: "어떤 동아리가 가장 마음에 들어?" },
