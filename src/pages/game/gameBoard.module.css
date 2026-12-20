@@ -1,10 +1,17 @@
 .boardWrapper {
   min-height: 100vh;
-  background: #000;
-  color: #fff;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 24px;
+  color: #ffffff;
+  background-image: url('../../bgphoto/boardbg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .topbar {
