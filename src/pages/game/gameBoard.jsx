@@ -19,14 +19,14 @@ function Gameboard() {
   const [score, setScore] = useState(0);
   const [win, setWin] = useState(false);
 
-  const { name, unlock } = useGameStore();
+  const { name, unlocked,unlock } = useGameStore();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const level = searchParams.get("level");
 
-  const n = Number(searchParams.get("chapter") ?? 1);
-  const { unlocked } = useGameStore();
-  const [infoCard, setInfoCard] = useState(null);{/*카드 정보*/}
+  const [n] = useState(unlocked);
+  const [infoCard, setInfoCard] = useState(null); /*카드 정보*/
+  const [preview, setPreview] = useState(false);//처음 시작할때 전체 카드 위치 확인용
 
   /* ---------------------------------------------------
        NAME
@@ -66,7 +66,13 @@ function Gameboard() {
     );
     setScore(0);
     setTimeout(() => resetSelection(), 500);
+
+    setTimeout(() => setPreview(true), 300);    // 0.3초 뒤 앞면으로 뒤집기
+    setTimeout(() => setPreview(false), 1800); // 1초 뒤 다시 덮기
+
   };
+  
+  
 
   useEffect(() => prepareCards(), [level]);
 
@@ -74,6 +80,7 @@ function Gameboard() {
     setSelectedOne(null);
     setSelectedTwo(null);
     setDisabled(false);
+    
   };
 
   /* ---------------------------------------------------
@@ -105,7 +112,7 @@ function Gameboard() {
   }, [selectedOne, selectedTwo]);
 
   const handleClick = (card) => {
-    if (disabled || card.matched || card.revealed || card === selectedOne)
+    if (preview || disabled || card.matched || card.revealed || card === selectedOne)
       return;
 
     if (card.isTrap) {
@@ -127,13 +134,19 @@ function Gameboard() {
       }, 700);
       return;
     }
-    setInfoCard(card); /*카드 정보를 띄우기*/ 
+    setInfoCard(card); /*카드 정보를 띄우기*/
     selectedOne ? setSelectedTwo(card) : setSelectedOne(card);
   };
 
   /* ---------------------------------------------------
        TIMER & TRAP SYSTEM
     --------------------------------------------------- */
+  useEffect(() => {
+    if (unlocked >= 4){ 
+      navigate("/sean", { replace: true });
+    }
+  }, []);
+
   useEffect(() => {
     if (!running) return;
     const tick = setInterval(() => setTime((prev) => prev + 1), 1000);
@@ -225,7 +238,7 @@ function Gameboard() {
         {cards.map((card) => (
           <div
             key={card.id}
-            className={`${style.card} ${card === selectedOne || card === selectedTwo || card.matched || card.revealed ? style.flipped : ""} ${card.matched ? style.hidden : ""}`}
+            className={`${style.card} ${card === selectedOne || card === selectedTwo || card.matched || card.revealed || preview ? style.flipped : ""} ${card.matched ? style.hidden : ""}`}
             onClick={() => handleClick(card)}
           >
             <div className={style.cardInner}>
@@ -241,7 +254,11 @@ function Gameboard() {
       </div>
       {infoCard && !win && (
         <div className={style.infoPanel}>
-          <img src={infoCard.path} alt={infoCard.name} className={style.infoImg} />
+          <img
+            src={infoCard.path}
+            alt={infoCard.name}
+            className={style.infoImg}
+          />
           <div className={style.infoText}>
             <h3>{infoCard.name}</h3>
             {infoCard.description && <p>{infoCard.description}</p>}
@@ -266,9 +283,7 @@ function Gameboard() {
               </span>
             </div>
             <div className={style.winActions}>
-              <Link to={n === 3 ? `/sean?chapter=0` : `/sean?chapter=${n + 1}`}>
-                NEXT STORY
-              </Link>
+              <Link to="/sean">NEXT STORY</Link>
             </div>
           </div>
         </div>
