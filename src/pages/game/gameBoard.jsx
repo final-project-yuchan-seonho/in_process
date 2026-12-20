@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { ShowTutorial } from "../../driver/driver.jsx";
 import { useGameStore } from "../zustand/store.jsx";
 import { saveRanking } from "../../ranking/rankingStorage";
+import cardBackImg from "../../bgphoto/back.png";
 
 function Gameboard() {
   /* ---------------------------------------------------
@@ -234,7 +235,7 @@ function Gameboard() {
                 src={card.path}
                 alt={card.name}
               />
-              <img className={style.cardBack} src="/actors/back.png" alt="" />
+              <img className={style.cardBack} src={cardBackImg} alt="" />
             </div>
           </div>
         ))}
