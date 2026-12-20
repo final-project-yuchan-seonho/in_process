@@ -54,7 +54,7 @@ Get Torrey!
 
 
 
-  { path: "/data/division/ai융합학부.png", name: "AI융합학부", matched: false, id: 2 ,description:`AI융합학부 (Applied AI and Entrepreneurship)
+  { path: "/data/division/Ai융합학부.png", name: "AI융합학부", matched: false, id: 2 ,description:`AI융합학부 (Applied AI and Entrepreneurship)
 
 글로벌 기업가정신과 AI·ICT 기술을 함께 익혀 실제 문제를 해결하는 융합형 인재를 기르는 학부입니다.
 
@@ -62,7 +62,7 @@ Get Torrey!
 - 강의보다는 프로젝트, 토론, 실습, 캡스톤 중심으로 배웁니다.
 - 지향하는 인재상: 진취적 창업가, 기술 기반 혁신가, 융합형 문제 해결자`},
 
-  { path: "/data/division/ai컴퓨터전자공학부.png", name: "AI컴퓨터전자공학부", matched: false, id: 2 ,description:`AI컴퓨터전자공학부 (AICEE)
+  { path: "/data/division/Ai컴퓨터전자공학부.png", name: "AI컴퓨터전자공학부", matched: false, id: 2 ,description:`AI컴퓨터전자공학부 (AICEE)
 
 슬로건: 하나님의 마음, 미래기술의 심장
 책임 있는 과학기술로 하나님 나라를 진척시킬 공학자를 양성합니다.
