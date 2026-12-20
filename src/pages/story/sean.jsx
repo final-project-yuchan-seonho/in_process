@@ -85,21 +85,25 @@ export default function DialogueScene() {
   const SCRIPT = allSCRIPT.filter((line) => line.chapter === n);
   const current = SCRIPT[index];
 
+   const handleNext = () => {
+    if (index < SCRIPT.length - 1) {
+      setIndex(index + 1);
+    } else {
+      // 마지막 대사에서 이동
+      if (n === 4) {
+        resetProgress();
+        navigate("/");
+      } else {
+        navigate(`/level`);
+      }
+    }
+  };
+
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key !== "Enter") return;
-      else if (index < SCRIPT.length - 1) {
-        setIndex(index + 1);
-      } else {
-        if (n === 4) {
-          resetProgress();
-          navigate("/");
-        } else {
-          navigate(`/level`);
-        }
-        // 마지막 대사에서 엔터 → 이동
-      }
+       handleNext();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -115,7 +119,7 @@ export default function DialogueScene() {
   });
 
   return (
-    <div className="scene-container">
+    <div className="scene-container" onClick={handleNext}>
       <div className="characters">
         {current.speaker === "solo" ? (
           // 혼자 말할 때는 이 이미지만 단독으로 표시
