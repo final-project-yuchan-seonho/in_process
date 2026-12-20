@@ -1,11 +1,21 @@
 .selectScreen {
   min-height: 100vh;
-  background: #000;
-  color: #fff;
+  width: 100%;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   padding: 24px;
+  color: #ffffff;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(6, 8, 14, 0.72),
+      rgba(6, 8, 14, 0.86)
+    ),
+    url('../../bgphoto/levelbg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .container {

@@ -9,7 +9,7 @@ import snowyBg from "../../bgphoto/hgu_snowy.png";
 
 // 현재 한국 시간 기준 날씨 코드 1개만 받아오도록 수정
 const WEATHER_API_URL =
-  "https://api.open-meteo.com/v1/forecast?latitude=36.0292&longitude=129.3648&current=weather_code&timezone=Asia%2FSeoul";
+  "https://api.open-meteo.com/v1/forecast?latitude=36.0292&longitude=129.3648&hourly=temperature_2m";
 
 // WMO 날씨 코드 -> 4가지 상태 변환
 function mapWeatherCode(code) {
